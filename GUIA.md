@@ -21,7 +21,14 @@ Canal: @overthinkingdrive (YouTube) e @overthinkingdrivestudio (TikTok, Zernio a
 ## Ritmo combinado (29/12/2026)
 - 1 video de 3 horas por semana: domingo 13:00 (Brasilia), YouTube e TikTok (ate 60 min) no mesmo horario. Video 02 = 3/1/2027.
 - 3 Shorts por semana (terca, quinta e sabado, 20:00): robo shorts.py, sozinho. Usa tiktok-loop.mp4 e musica.opus dos videos que ja estao no ar.
-- Fila de filmagens (Pexels, https://videos.pexels.com/video-files/...): 03 = estrada com capo, 32509204 (clipe 3; corrigir a ponta da estrada que fica rosa na subida, perto de 30 s); 04 = motorista com volante e painel no bosque, 15341182/15341182-uhd_2732_1152_24fps.mp4 (clipe 7 do neon.py, 24 qps, 81 s; tirar a franja laranja das arvores); 05 = Florida a noite, 15270404 (clipe 4). Depois, achar clipes novos (vidIQ find_broll, 1 credito por busca).
+- FILA (o dono pediu em 29/12/2026 dias de CHUVA e dias de NEVE andando de carro; variar o clima). Arquivos em https://videos.pexels.com/video-files/...
+  03 (10/1) NEVE na floresta: 37930363/16094911_1920_1080_50fps.mp4 (50 qps, 64 s), clima.py chave s4. Testado, ficou lindo. Opcional para alongar: 11005883/11005883-hd_1920_1080_30fps.mp4 (s2) e 11006033/11006033-hd_1920_1080_30fps.mp4 (s3, evitar inicio e fim).
+  04 (17/1) CHUVA: 1407842/1407842-hd_1920_1080_30fps.mp4 (26 s, clima.py chave r3, estrada reta com gotas e limpador). Curto e um pouco desfocado: procurar antes um melhor (vidIQ find_broll, 1 credito por busca). 9101557/9101557-hd_1920_1080_24fps.mp4 (r2) e bonito, mas o carro esta PARADO: so como apoio. 5378927 (r4) ficou borrado: nao usar.
+  05 (24/1) motorista com volante e painel no bosque: 15341182/15341182-uhd_2732_1152_24fps.mp4 (neon.py clipe 7, 24 qps, 81 s; tirar a franja laranja das arvores).
+  06 (31/1) estrada com capo: 32509204 (neon.py clipe 3; corrigir a ponta da estrada que fica rosa na subida, perto de 30 s).
+  07 (7/2) Florida a noite: 15270404/... (neon.py clipe 4). Depois: clipes novos, alternando neve, chuva, por do sol, cidade e painel.
+- cenas/clima.py: cor neon para ceu branco (neve e chuva); o degrade multiplica a luz, entao galhos e gotas ficam nitidos. Para camera lenta, usar run.py com grade trocado por clima.
+- Musica de cada video combinando com o clima (neve: gelada e delicada; chuva: abafada e quente), sem inventar que o som da chuva esta gravado se nao estiver.
 - Clipe curto: juntar duas estradas do mesmo clima com fusao de 1,5 s (video 02 = clipe 1 + clipe 5, run.py com XF=0 e xfade no ffmpeg). Laco de pelo menos 40 s.
 - Clarear bem o chao em todo clipe. Capa: borrar placa de carro.
 - cenas/musicas-02.py: exemplo do ciclo de musicas; tratamento em cada wav: highpass 28, lowpass 9500, acompressor, dynaudnorm, loudnorm I=-18.
