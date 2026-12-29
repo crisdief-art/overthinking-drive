@@ -25,3 +25,4 @@ Canal: @overthinkingdrive (YouTube) e @overthinkingdrivestudio (TikTok, Zernio a
 - Clipe curto: juntar duas estradas do mesmo clima com fusao de 1,5 s (video 02 = clipe 1 + clipe 5, run.py com XF=0 e xfade no ffmpeg). Laco de pelo menos 40 s.
 - Clarear bem o chao em todo clipe. Capa: borrar placa de carro.
 - cenas/musicas-02.py: exemplo do ciclo de musicas; tratamento em cada wav: highpass 28, lowpass 9500, acompressor, dynaudnorm, loudnorm I=-18.
+- tiktok-loop.mp4: no maximo 3900 kb/s de video. O arquivo de 59 min tem que ficar abaixo de 2 GB (limite do GitHub).
