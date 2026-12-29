@@ -17,3 +17,11 @@ Canal: @overthinkingdrive (YouTube) e @overthinkingdrivestudio (TikTok, Zernio a
 - videos/NN: loop.mp4 (ate 95 MB), musica.opus, capa.jpg, video.json (sem "id"). montar.py repete ate 3 horas.
 - publicar.txt: `NN AAAA-MM-DDTHH:MM`, push na main, ler ENVIADO e ESTREIA no log e gravar o "id" no video.json.
 - TikTok: tiktok-loop.mp4 (recorte em pe), tiktok.txt com `NN`, push, esperar PRONTO; depois create_post no Zernio com a URL da release, externalId overthinking-drive-NN e as mesmas platformOptions do post overthinking-drive-01. Limite do TikTok: 60 minutos.
+
+## Ritmo combinado (29/12/2026)
+- 1 video de 3 horas por semana: domingo 13:00 (Brasilia), YouTube e TikTok (ate 60 min) no mesmo horario. Video 02 = 3/1/2027.
+- 3 Shorts por semana (terca, quinta e sabado, 20:00): robo shorts.py, sozinho. Usa tiktok-loop.mp4 e musica.opus dos videos que ja estao no ar.
+- Fila de filmagens (Pexels, https://videos.pexels.com/video-files/...): 03 = estrada com capo, 32509204 (clipe 3; corrigir a ponta da estrada que fica rosa na subida, perto de 30 s); 04 = motorista com volante e painel no bosque, 15341182/15341182-uhd_2732_1152_24fps.mp4 (clipe 7 do neon.py, 24 qps, 81 s; tirar a franja laranja das arvores); 05 = Florida a noite, 15270404 (clipe 4). Depois, achar clipes novos (vidIQ find_broll, 1 credito por busca).
+- Clipe curto: juntar duas estradas do mesmo clima com fusao de 1,5 s (video 02 = clipe 1 + clipe 5, run.py com XF=0 e xfade no ffmpeg). Laco de pelo menos 40 s.
+- Clarear bem o chao em todo clipe. Capa: borrar placa de carro.
+- cenas/musicas-02.py: exemplo do ciclo de musicas; tratamento em cada wav: highpass 28, lowpass 9500, acompressor, dynaudnorm, loudnorm I=-18.

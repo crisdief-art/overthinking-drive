@@ -1,0 +1,25 @@
+name: shorts
+on:
+  schedule:
+    - cron: "11 22 * * 2,4,6"   # terca, quinta e sabado, 19:11 em Brasilia, sai as 20:00
+  push: {branches: [main], paths: [shorts.txt]}
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: shorts
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          grep -q desligado shorts.txt && exit 0
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy google-api-python-client google-auth
+          python -u shorts.py 2>&1 | tee saida.txt; R=${PIPESTATUS[0]}
+          echo "::notice::$(tail -4 saida.txt | tr '\n' ' ')"; exit $R
+        env:
+          EVENTO: ${{ github.event_name }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

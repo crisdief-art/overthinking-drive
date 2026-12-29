@@ -2,7 +2,8 @@ import cv2,numpy as np,subprocess,sys
 cv2.setNumThreads(1)
 W,H=1920,1080
 P=np.array([[70,22,222],[104,36,250],[150,50,255],[206,60,244],[255,52,150]],np.float32)/255
-CFG={1:dict(hz=.735,th=.27,cut=.012),2:dict(hz=.70,th=.36,cut=.02),3:dict(hz=.60,th=.40,cut=.012),4:dict(hz=.735)}
+CFG={1:dict(hz=.735,th=.27,cut=.012),2:dict(hz=.70,th=.36,cut=.02),3:dict(hz=.60,th=.40,cut=.012),4:dict(hz=.735),5:dict(hz=.74,th=.25,cut=.012),6:dict(hz=.62,th=.36,cut=.012),7:dict(hz=.40,th=.16,cut=.012)}
+CLIP={5:'d2',6:'d3',7:'d1'}
 yy=(np.arange(H,dtype=np.float32)/H)[:,None]
 def pal(t):
     x=np.clip(t,0,1)*4;i=np.minimum(x.astype(int),3);f=(x-i)[...,None];return P[i]*(1-f)+P[i+1]*f
@@ -24,7 +25,7 @@ def grade(fr,k):
         K=(m*(1-keep))[...,None];sky=gr*(.62+.38*np.clip(yy/hz,0,1))[...,None]
         a=np.where((yy>hz-.05)[...,None],np.clip(a,1e-4,1)**.72*np.array([1.02,.95,1.12],np.float32),a).astype(np.float32);o=np.maximum(sky*K+a*(1-K)*np.array([1.,.9,1.08],np.float32),a)+B(a*(L>.35)[...,None],22)*1.3*m[...,None]+np.array([.03,.01,.062],np.float32)*(1-m)[...,None]
     else:
-        th=c['th']-(.13*np.clip(1-yy/.35,0,1) if k==2 else 0);raw=(L>th-.02)&(yy<hz)
+        th=c['th']-(.13*np.clip(1-yy/.35,0,1) if k==2 else .09*np.clip((.50-yy)/.15,0,1) if k==5 else 0);raw=(L>th-.02)&(yy<hz)
         if k==2: raw&=((a[...,2]-a[...,0]>.02)|((yy>.36)&(L>.5)))
         ex=1.
         if k==3: ex=np.where((yy>.49)&(np.abs(xx)<.45),sg((a[...,0]-a[...,2]-.05)/.012),1.);raw&=ex>.5
@@ -44,7 +45,7 @@ def grade(fr,k):
         cc=cc*(1-.4*w)+np.array([1.,.26,.68],np.float32)*(L**.9)[...,None]*1.05*.4*w
         if k==2:
             sat=np.clip((a.max(-1)-a.min(-1)-.10)/.12,0,1)[...,None];gd=np.clip(a,1e-4,1)**.66*np.array([.92,.80,1.10],np.float32)*(1+.25*sat);gl=gd@np.array([.3,.59,.11],np.float32);gd=gl[...,None]+(gd-gl[...,None])*1.45
-        else: gd=np.clip(a,1e-4,1)**(.80 if k==1 else .88)*np.array([.98,.82,1.22],np.float32)*(1.06 if k==1 else .98)
+        else: gd=np.clip(a,1e-4,1)**({1:.80,5:.60,6:.92,7:.50}.get(k,.88))*np.array([.98,.82,1.22],np.float32)*({1:1.06,5:1.24,6:.80,7:.95}.get(k,.98))
         mx=a.max(-1);hi=(np.clip((mx-.62)/.2,0,1)*np.clip((a[...,0]-a[...,1]-.15)/.15,0,1))[...,None];gd=gd*(1-hi)+a*hi
         o=cc*M+gd*(1-M)
     o=o+B(np.clip(o-.60,0,1),20)*.45
