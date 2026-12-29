@@ -62,7 +62,7 @@ def main():
     from googleapiclient.http import MediaFileUpload as M
     from montar import montar
     v, n = montar(nn); print("Montado:", n, "musicas,", round(os.path.getsize("video.mp4")/1e9, 2), "GB", flush=True)
-    q = yt.videos().insert(part="snippet,status", body={"snippet": {"title": v["titulo"], "description": v["descricao"], "tags": v["tags"], "categoryId": "10", "defaultLanguage": "en"},
+    q = yt.videos().insert(part="snippet,status", body={"snippet": {"title": v["titulo"], "description": __import__("inscricao").com_link(v["descricao"]), "tags": v["tags"], "categoryId": "10", "defaultLanguage": "en"},
         "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, **({"publishAt": estreia.isoformat()} if estreia else {})}}, media_body=M("video.mp4", mimetype="video/mp4", chunksize=64 << 20, resumable=True))
     r = None
     while r is None: _, r = q.next_chunk(num_retries=8)

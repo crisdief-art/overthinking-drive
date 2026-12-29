@@ -33,3 +33,6 @@ Canal: @overthinkingdrive (YouTube) e @overthinkingdrivestudio (TikTok, Zernio a
 - Clarear bem o chao em todo clipe. Capa: borrar placa de carro.
 - cenas/musicas-02.py: exemplo do ciclo de musicas; tratamento em cada wav: highpass 28, lowpass 9500, acompressor, dynaudnorm, loudnorm I=-18.
 - tiktok-loop.mp4: no maximo 3900 kb/s de video. O arquivo de 59 min tem que ficar abaixo de 2 GB (limite do GitHub).
+
+## Link de inscricao (29/12/2026)
+O publicar.py ja poe o link de inscricao na 1a linha da descricao dos videos longos (inscricao.py). Nao escrever o link no video.json. O botao sobre os videos vale para o canal todo.
