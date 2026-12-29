@@ -4,7 +4,7 @@ ORDEM=ler so mostra; ORDEM=aplicar aplica nos videos no ar e nos agendados. Pode
 So videos longos: em Short o link da descricao nao abre."""
 import json, os, re, urllib.error, urllib.request
 CHAMADA = "subscribe for the next drive:"   # vazio: canal so de Shorts, sem link na descricao
-LINK = "https://www.youtube.com/overthinkingdrive?sub_confirmation=1"
+LINK = "https://www.youtube.com/@overthinkingdrive?sub_confirmation=1"
 BOTAO_MS = 86400000   # quanto tempo o botao fica na tela, desde o inicio (nos canais de tela preta, some antes dela)
 
 def com_link(texto):
