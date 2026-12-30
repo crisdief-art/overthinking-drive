@@ -36,3 +36,11 @@ Canal: @overthinkingdrive (YouTube) e @overthinkingdrivestudio (TikTok, Zernio a
 
 ## Link de inscricao (29/12/2026)
 O publicar.py ja poe o link de inscricao na 1a linha da descricao dos videos longos (inscricao.py). Nao escrever o link no video.json. O botao sobre os videos vale para o canal todo.
+
+## Segunda referencia: she's gone, @shesgon3 (pedido do dono em 29/12/2026, junto com o Mylesxiety)
+Conferido em 29/12/2026 pelas capas, titulos, descricoes e numeros (os videos nao foram assistidos): 332 mil inscritos, 95 milhoes de views. Mais vistos: "you need to sleep." (20,8 mi, rua com chuva e neblina), "it's okay, go to sleep" (6,7 mi) e "it's late, go to sleep." (6,4 mi), os dois em estrada com neve.
+- O que aproveitar na imagem: rua ou estrada a noite, quase vazia, com NEVE, chuva ou neblina; postes acesos em fila sumindo ao longe, com halo; uma cor so dominando (azul profundo ou roxo); sem gente e sem texto.
+- Ao escolher clipe novo no Pexels, dar preferencia a esse cenario. Alternar com o ceu neon do Mylesxiety. Continua valendo: filmagem real, carro andando devagar, rua e carros bem visiveis (nao escurecer o chao como ele faz).
+- Titulos: frase curta e carinhosa, em minusculas, falando com quem nao consegue dormir. Criar as nossas, ligadas a estrada e a pensar demais; nao repetir as dele.
+- Musica: ambient lento e melancolico, com muito reverb, sem batida.
+- Nao copiar imagens, musicas, titulos nem descricoes dele. Nao escrever "no AI" nem "no ads".
