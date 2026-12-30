@@ -44,3 +44,19 @@ Conferido em 29/12/2026 pelas capas, titulos, descricoes e numeros (os videos na
 - Titulos: frase curta e carinhosa, em minusculas, falando com quem nao consegue dormir. Criar as nossas, ligadas a estrada e a pensar demais; nao repetir as dele.
 - Musica: ambient lento e melancolico, com muito reverb, sem batida.
 - Nao copiar imagens, musicas, titulos nem descricoes dele. Nao escrever "no AI" nem "no ads".
+
+## Serie "late night streets" (pedido do dono em 29/12/2026: o estilo do she's gone dentro do nosso canal)
+- 2 videos de 3 horas por semana, QUARTA e SEXTA as 20:00 (Brasilia), no YouTube. Alem do video de domingo, que continua igual. O TikTok desta serie ainda NAO foi pedido: nao publicar la ate ele pedir.
+- Pastas videos/s01, s02, s03... (o "s" separa da numeracao do domingo). Com "s", publicar.py ja poe na playlist propria "late night streets" (cria sozinho na primeira vez). publicar.txt: `s01 AAAA-MM-DDT20:00`.
+- Cor: cenas/noite.py (uma cor so: azul, violeta ou roxo; alternar entre os videos). Camera lenta 1.5. Rua e carros visiveis. Cerca de 10 min de processamento por minuto de clipe: rodar em segundo plano. Laco de pelo menos 40 s (camera parada: 30 s bastam), ate 95 MB. loops = o que der 3 horas (10800 / duracao do laco, para cima).
+- Sempre fazer tambem tiktok-loop.mp4 (recorte em pe, sem audio, ate 3900 kb/s): os Shorts de quinta usam.
+- Capa: quadro limpo com poste aceso e rua, sem texto. Borrar placa de carro LEGIVEL tambem no video, nao so na capa.
+- Titulo: frase curta em minusculas para quem nao consegue dormir, nossa (nao repetir as do she's gone nem as ja usadas). Descricao e tags como nos videos 01 e 02, com "late night streets", "snow at night", "sleep music", "ambient music".
+- Musica: 6 faixas de 5 min no ElevenMusic (1 credito cada, downloads ilimitados no Pro): ambient muito lento e melancolico, pads quentes e abafados, muito reverb, som de fita, sem batida, sem sinos, sem voz. Nao citar artistas no pedido. Mesmo tratamento do musicas-02.py.
+- FILA (https://videos.pexels.com/video-files/...):
+  s01 NEVE, carro andando: loop.mp4, tiktok-loop.mp4 e capa.jpg PRONTOS em videos/s01 (violeta, clipe 35396592/14997957_1920_1080_24fps.mp4, trecho 10 a 67 s). Faltam musica.opus e video.json (loops 129).
+  s02 NEVOA, cruzamento com postes e farois: 30339954/13005397_1920_1080_24fps.mp4 (azul, 18 s).
+  s03 NEVE, estrada atras de um carro: 35180062/14904049_1920_1080_30fps.mp4 (roxo, 40 s; conferir placa do carro da frente).
+  s04 NEVE, rua antiga com trilhos: 6527129/6527129-hd_1920_1080_25fps.mp4 (azul, 71 s).
+  s05 CHUVA forte, rua de casas: 14602184/14602184-hd_1920_1080_30fps.mp4 (violeta, 34 s; BORRAR as placas dos dois carros parados).
+  Depois: clipes novos com vidIQ find_broll (1 credito por busca), sempre rua vazia a noite com neve, nevoa ou chuva. Manter 3 na fila.

@@ -22,14 +22,18 @@ def ver(yt, canal, vid):
     if not i or i[0]["snippet"]["channelId"] != canal["id"]: raise SystemExit("Video nao encontrado neste canal.")
     v = i[0]; print("VIDEO", vid, "|", v["status"]["privacyStatus"], v["status"]["uploadStatus"], "|", v["contentDetails"].get("duration"), "|", v.get("processingDetails", {}).get("processingStatus"), "|", v["snippet"]["title"]); return v
 
-def playlist(yt, vid):
-    nome = "neon night drives"
+PLAYLISTS = {"neon night drives": "slow drives under a neon sky, with soft ambient music for the nights when your head won't stop talking.",
+ "late night streets": "snow, fog, rain and empty streets at night. 3 hours of slow ambient music for when you're tired but can't sleep."}
+
+def playlist(yt, vid, nome="neon night drives"):
     p = next((x["id"] for x in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []) if x["snippet"]["title"] == nome), None)
     if not p:
-        p = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": nome, "description": "slow drives under a neon sky, with soft ambient music for the nights when your head won't stop talking.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]; time.sleep(5)
+        p = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": nome, "description": PLAYLISTS[nome], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]; time.sleep(5)
     if not yt.playlistItems().list(part="id", playlistId=p, videoId=vid).execute().get("items"):
         yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": p, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute(num_retries=3)
     print("Playlist ok:", nome)
+
+def nome_playlist(nn): return "late night streets" if nn.startswith("s") else "neon night drives"
 
 def main():
     o = open("publicar.txt").read().split(); yt, canal = entrar()
@@ -48,7 +52,7 @@ def main():
         v = ver(yt, canal, o[2]); s = {k: v["status"][k] for k in ("license", "embeddable", "publicStatsViewable", "containsSyntheticMedia") if k in v["status"]}
         s.update(privacyStatus="public", selfDeclaredMadeForKids=False)
         yt.videos().update(part="status", body={"id": o[2], "status": s}).execute(); ver(yt, canal, o[2])
-        try: playlist(yt, o[2])
+        try: playlist(yt, o[2], nome_playlist(nn))
         except Exception as x: print("Playlist:", x)
         return
     import datetime as dt, json
@@ -72,7 +76,7 @@ def main():
         except Exception as x: print("Capa:", x); time.sleep(20*(t+1))
     v2 = ver(yt, canal, r["id"]); print("ESTREIA:", v2["status"].get("publishAt", "sem agendamento"))
     if estreia:
-        try: playlist(yt, r["id"])
+        try: playlist(yt, r["id"], nome_playlist(nn))
         except Exception as x: print("Playlist:", x)
 
 if __name__ == "__main__": main()

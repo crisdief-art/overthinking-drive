@@ -45,14 +45,15 @@ def main():
     yt, canal = entrar()
     if os.environ.get("EVENTO") == "push": print("Shorts ligados: terca, quinta e sabado as 20:00, a partir de", INICIO); return
     if hoje < INICIO: print("Os Shorts comecam em", INICIO); return
-    no_ar = {i["id"] for i in yt.videos().list(part="status", id=",".join(json.load(open(f"videos/{x}/video.json"))["id"] for x in prontos[-50:])).execute()["items"] if i["status"]["privacyStatus"] == "public"} if prontos else set()
+    no_ar = {i["id"] for i in yt.videos().list(part="status", id=",".join(json.load(open(f"videos/{x}/video.json"))["id"] for x in ([y for y in prontos if y[0] != "s"][-25:]+[y for y in prontos if y[0] == "s"][-25:]))).execute()["items"] if i["status"]["privacyStatus"] == "public"} if prontos else set()
     prontos = [x for x in prontos if json.load(open(f"videos/{x}/video.json"))["id"] in no_ar]
     if not prontos: print("Nenhum video longo no ar ainda. Nada a publicar."); return
-    nn = prontos[-1] if n % 3 != 2 else prontos[(n//3) % len(prontos)]   # dois do mais novo, um do acervo
+    dia = [x for x in prontos if x[0] != "s"]; rua = [x for x in prontos if x[0] == "s"]   # sNN = serie late night streets
+    nn = [(dia or rua)[-1], (rua or dia)[-1], prontos[(n//3) % len(prontos)]][n % 3]   # terca: domingo; quinta: rua a noite; sabado: acervo
     v, g = gerar(nn, n); quando = agora.replace(hour=HORA, minute=0, second=0, microsecond=0); st = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     if quando > agora+dt.timedelta(minutes=10): st.update(privacyStatus="private", publishAt=quando.isoformat())
     from googleapiclient.http import MediaFileUpload as M
-    r = yt.videos().insert(part="snippet,status", body={"snippet": {"title": g[1]+" #shorts", "description": f"the full 3 hour drive is here: https://youtu.be/{v['id']}\n\nslow roads, neon skies and soft music for the nights when your head won't stop talking.\n\n#sleepmusic #ambientmusic #shorts",
+    r = yt.videos().insert(part="snippet,status", body={"snippet": {"title": g[1]+" #shorts", "description": f"the full 3 hour drive is here: https://youtu.be/{v['id']}\n\n{'empty streets' if nn[0] == 's' else 'slow roads, neon skies'} and soft music for the nights when your head won't stop talking.\n\n#sleepmusic #ambientmusic #shorts",
         "tags": ["sleep music", "ambient music", "night drive", "stop overthinking", "neon sky", "overthinking drive"], "categoryId": "10", "defaultLanguage": "en"}, "status": st}, media_body=M("short.mp4", mimetype="video/mp4", resumable=True)).execute(num_retries=5)
     print("SHORT:", r["id"], g[1], st.get("publishAt", "no ar"))
 
