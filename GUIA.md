@@ -62,3 +62,9 @@ Conferido em 29/12/2026 pelas capas, titulos, descricoes e numeros (os videos na
   s05 CHUVA forte, rua de casas: 14602184/14602184-hd_1920_1080_30fps.mp4 (violeta, 34 s; BORRAR as placas dos dois carros parados).
   Depois: clipes novos com vidIQ find_broll (1 credito por busca), sempre rua vazia a noite com neve, nevoa ou chuva. Manter 3 na fila.
 - Titulos mostrados a ele na previa (usar, salvo se ele pedir outro): s01 "you made it through today. sleep now"; s02 "let the fog keep your thoughts tonight"; s03 "the road is quiet. you can be too"; s04 "everyone's asleep. your turn"; s05 "let it rain. close your eyes".
+
+## Painel da Range Rover Sport L320 (amostra enviada em 29/12/2026, AINDA NAO APROVADA: nao usar em video ate ele aprovar)
+- Pedido dele: alternar os dois interiores (2006 a 2009 e 2010 a 2013), sempre com painel digital e tela vertical, a estrada real no para-brisa.
+- cenas/painel-l320: painel06.npz (painel pronto, violeta, espelhado para volante a esquerda), junta.py (`junta.py painel06.npz LOOP.mp4 INICIO QUADROS SAIDA.mp4`, tudo = INICIO 0 e todos os quadros), monta06.py (como foi feito).
+- Foto de base: "2006 Range Rover Sport HST", The Car Spy, CC BY 2.0, commons.wikimedia.org/wiki/File:2006_Range_Rover_Sport_HST_-_Flickr_-_The_Car_Spy_(16).jpg. O credito com a licenca e "modified" e OBRIGATORIO na descricao de todo video que usar o painel. Sem logotipo da marca (ja apagado).
+- A estreia (s01) sai SEM painel, como ele aprovou.
