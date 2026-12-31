@@ -53,15 +53,16 @@ Conferido em 29/12/2026 pelas capas, titulos, descricoes e numeros (os videos na
 - Sempre fazer tambem tiktok-loop.mp4 (recorte em pe, sem audio, ate 3900 kb/s): o TikTok e os Shorts usam.
 - Capa: quadro limpo com poste aceso e rua, sem texto. Borrar placa de carro LEGIVEL tambem no video, nao so na capa.
 - Titulo: frase curta em minusculas para quem nao consegue dormir, nossa (nao repetir as do she's gone nem as ja usadas). Descricao e tags como nos videos 01 e 02, com "late night streets", "snow at night", "sleep music", "ambient music".
-- Musica: 6 faixas de 5 min no ElevenMusic (1 credito cada, downloads ilimitados no Pro): ambient muito lento e melancolico, pads quentes e abafados, muito reverb, som de fita, sem batida, sem sinos, sem voz. Nao citar artistas no pedido. Mesmo tratamento do musicas-02.py.
+- Musica: 6 faixas de 5 min no ElevenMusic (1 credito cada, downloads ilimitados no Pro): ambient muito lento e melancolico, pads quentes e abafados, muito reverb, som de fita, sem batida, sem sinos, sem voz. Nao citar artistas no pedido. Mesmo tratamento do musicas-02.py. Conferir quedas no meio das faixas e chiado alto (no s01 a faixa com chiado levou lowpass 2600 duas vezes) e igualar o volume de cada faixa antes de juntar.
 - FILA (https://videos.pexels.com/video-files/...):
-  s01 NEVE, carro andando: loop.mp4, tiktok-loop.mp4 e capa.jpg PRONTOS em videos/s01 (violeta, clipe 35396592/14997957_1920_1080_24fps.mp4, trecho 10 a 67 s). Faltam musica.opus e video.json (loops 129).
+  (s01 usado: neve, violeta, estreia 1/1/2027 20:00, id rG0350q8Wy0. Proximo: s02, quarta 6/1/2027.)
   s02 NEVOA, cruzamento com postes e farois: 30339954/13005397_1920_1080_24fps.mp4 (azul, 18 s).
   s03 NEVE, estrada atras de um carro: 35180062/14904049_1920_1080_30fps.mp4 (roxo, 40 s; conferir placa do carro da frente).
   s04 NEVE, rua antiga com trilhos: 6527129/6527129-hd_1920_1080_25fps.mp4 (azul, 71 s).
   s05 CHUVA forte, rua de casas: 14602184/14602184-hd_1920_1080_30fps.mp4 (violeta, 34 s; BORRAR as placas dos dois carros parados).
+  Testados em 31/12/2026 e recusados: 34964488 (letreiro de loja), 34680571 (vista lateral borrada), 15040626 (beira-mar com nevoa, sem rua: so de apoio).
   Depois: clipes novos com vidIQ find_broll (1 credito por busca), sempre rua vazia a noite com neve, nevoa ou chuva. Manter 3 na fila.
-- Titulos mostrados a ele na previa (usar, salvo se ele pedir outro): s01 "you made it through today. sleep now"; s02 "let the fog keep your thoughts tonight"; s03 "the road is quiet. you can be too"; s04 "everyone's asleep. your turn"; s05 "let it rain. close your eyes".
+- Titulos mostrados a ele na previa (usar, salvo se ele pedir outro): s01 "you made it through today. sleep now" (usado); s02 "let the fog keep your thoughts tonight"; s03 "the road is quiet. you can be too"; s04 "everyone's asleep. your turn"; s05 "let it rain. close your eyes".
 
 ## Painel de carro: RECUSADO pelo dono (29/12/2026)
 Ele viu a amostra com o painel da L320 e achou a imagem muito limitada. Os videos da serie ficam como nas amostras aprovadas: rua inteira na tela, sem painel montado.
